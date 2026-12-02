@@ -734,8 +734,6 @@ input::placeholder,textarea::placeholder{color:var(--dim);}
   .sync-status::before{content:"● ";}
   .sync-status.saved::before{color:#10b981}
   .sync-status.offline::before{color:#64748b;content:"○ "}
-  .sync-status.locked{cursor:pointer}
-  .sync-status.locked::before{content:""}
   .sync-status.saving::before{color:#fbbf24}
   .nav-tabs{display:none !important}
   .nav-cook-mobile{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;border:none;background:linear-gradient(135deg,#10b981,#059669);color:#0a0f1a;font-weight:800;font-size:14px;flex-shrink:0}
@@ -830,7 +828,7 @@ body[class*="plan-dragging-"] .plan-slot-row,body[class*="plan-dragging-"] .plan
 <nav>
   <div>
     <div class="nav-title">🥗 <span class="nav-title-long">Lemmon Family Meal Planner</span><span class="nav-title-short">Lemmon Meals</span></div>
-    <div class="sync-status offline" id="syncStatus" onclick="if(this.classList.contains('locked'))askFamilyKey()">Connecting…</div>
+    <div class="sync-status offline" id="syncStatus">Connecting…</div>
   </div>
   <button class="nav-cook-mobile" onclick="openChatAssistant(null)">💬 Ask</button>
   <div class="nav-tabs">
@@ -2197,7 +2195,9 @@ const DEFAULT_LUNCHES = [
     tips:"WHY IT WAS 'JUST OK' AS A BOWL-TURNED-MELT: the bowl's avocado and lemon go flat under heat. A melt needs tang (pickles, Dijon, vinegar), creaminess (mayo) and crunch (celery, onion). | LID ON: traps steam so the cheese melts before the bread over-browns. | PRESS THE TUNA: the single biggest factor between crisp and soggy. | MAKE AHEAD: the tuna salad keeps 2 days covered in the fridge — griddle to order.",
     kidNote:"Most kids pass on tuna. If the girls want in, make theirs a plain grilled cheese in the same pan first.",
     active:true
-  }
+  },
+  {"id": "lunch11", "name": "Canned Chicken Salad, 3 Ways (Greek yogurt)", "emoji": "🥗", "audience": "family", "proteinType": "chicken", "quick": true, "equipment": ["Can opener", "Fine-mesh strainer or paper towels", "Mixing bowl", "Fork"], "calories": 320, "protein": 42, "activeTime": "8 min", "totalTime": "8 min (better after 15 min in the fridge)", "prepTime": "8 min — zero cooking", "description": "A pantry lunch that tastes like deli chicken salad, not like a can: Costco canned chicken, drained hard, dressed with Fage plus a spoon of mayo so it's creamy instead of tangy, and seasoned more aggressively than you'd think. Pick a direction — classic deli, buffalo ranch, or curry with cashews. One 12.5-oz can makes 2 big lunches (~42 g protein each); 2 cans makes lunches for both of you for two days.", "tags": ["no-cook", "easy-lunch", "high-protein", "grab-and-go", "pantry"], "leftoverNote": "🔄 Keeps 4 days in the fridge and tastes better on day 2. Not a freezer item. If it gets watery, stir in another spoon of Fage.", "ingredients": ["--- 🐔 THE BASE (makes 4 lunches) ---", "2 cans (12.5 oz each) chunk chicken breast in water (Kirkland Signature from Costco — ranked at or near the top of most taste tests and the easy bulk buy; Hormel or Swanson Premium White from Publix work too)", "½ cup Fage 5% Greek yogurt (2% is fine)", "2 tbsp mayo (Duke's or Kewpie — a little mayo is what keeps yogurt chicken salad from tasting like yogurt)", "2 tsp Dijon mustard", "1 lemon, juiced (about 2 tbsp)", "2 celery stalks, finely diced", "¼ red onion, minced (or 2 green onions, sliced)", "¼ tsp Diamond Crystal kosher salt + ¼ tsp black pepper, to start", "¼ tsp garlic powder", "--- ⓐ Classic deli (choose one: the flavor) ---", "2 tbsp fresh dill or parsley, chopped", "1 cup red grapes, halved, or 1 crisp apple, diced", "⅓ cup sliced almonds or chopped pecans", "--- ⓑ Buffalo ranch (choose one: the flavor) ---", "2–3 tbsp Frank's RedHot (mild heat — the girls can usually handle 2 tbsp across the whole batch; adults add more to their own)", "1 tbsp ranch seasoning (Hidden Valley packet) — skip the Dijon above for this one", "¼ cup crumbled blue cheese or shredded cheddar (optional)", "--- ⓒ Curry cashew (choose one: the flavor) ---", "1½ tsp curry powder (Madras or Simply Organic)", "2 tsp honey", "1 crisp apple, diced, or ½ cup raisins", "⅓ cup roasted cashews, roughly chopped", "2 tbsp cilantro, chopped (optional)", "--- 🥪 TO SERVE (any) ---", "Dave's Killer bread or high-protein wraps (Mission Protein), or butter lettuce cups, or cucumber slices and Triscuits for scooping", "Optional: chili crunch or extra hot sauce — adults, at the table"], "instructions": ["Drain the chicken in a strainer, then press it firmly with paper towels until the towel comes away nearly dry. This is the whole game — wet canned chicken makes watery, bland salad. Break it up with a fork into shreds and small chunks (not paste).", "In the bowl, stir together the Fage, mayo, Dijon, lemon juice, salt, pepper and garlic powder until smooth.", "Stir in your flavor option — the herbs, fruit and nuts for classic.", "Fold in the chicken, celery and onion until everything is coated. Taste: it should be bright and clearly seasoned. Canned chicken soaks up salt — add another ¼ tsp salt and a squeeze of lemon if it reads flat. Rest 15 min in the fridge if you can; it's noticeably better.", "Serve on toast, in a wrap, in lettuce cups, or scooped with cucumber and crackers. Hot sauce or chili crunch for the adults."], "stepVariants": [{"i": 2, "g": "the flavor", "v": {"ⓐ": "Stir in the dill or parsley. Hold the fruit and nuts for the next step so they stay crunchy.", "ⓑ": "Stir the Frank's and ranch seasoning into the dressing (leave out the Dijon). Taste the dressing — it should be tangy and a little spicy; add Frank's 1 tsp at a time. Blue cheese or cheddar goes in with the chicken.", "ⓒ": "Stir the curry powder and honey into the dressing and let it sit 2 min so the curry blooms. Apple or raisins, cashews and cilantro go in with the chicken."}}], "stepsN": 5, "makeAhead": [{"task": "Make the full batch — it keeps 4 days and improves overnight", "when": "Sunday or the night before", "store": "airtight container, fridge", "bowl": "🥗 Chicken salad"}], "aheadCovers": [{"task": 0, "steps": [0, 1, 2, 3]}], "aheadPartial": [], "tips": "DRAIN HARDER THAN YOU THINK: press until the paper towel is dry; some people give it a 10-second squeeze in a clean dish towel. | THE MAYO MATTERS: all-yogurt chicken salad tastes like yogurt; 2 tbsp of mayo in ½ cup of Fage fixes it for almost no calories. | SEASON LIKE TUNA SALAD: lemon, salt, Dijon — canned chicken needs more of all three than rotisserie would. | TEXTURE: celery and nuts are what make it feel like real chicken salad instead of a spread; don't skip both. | THE SAME CAN, OTHER NIGHTS: canned chicken works straight into the Rotisserie Chicken Quesadillas, the Enchilada Skillet, and the Caesar Wraps — drain it the same way. | 6-PACK PLAN: 2 cans for this, 2 for quesadillas, 2 for a wrap or skillet night — a Costco pack is gone in a month.", "kidNote": "Classic with grapes is the girls' version — serve it on crackers or in a tortilla roll-up. Buffalo at 2 tbsp Frank's is mild; if they balk, make theirs from the base before the hot sauce goes in.", "active": true},
+  {"id": "lunch12", "name": "5-Minute Chicken Quesadilla (canned chicken)", "emoji": "🫓", "audience": "family", "proteinType": "chicken", "quick": true, "equipment": ["Can opener", "Nonstick skillet", "Spatula", "Small bowl"], "calories": 480, "protein": 40, "activeTime": "10 min", "totalTime": "10 min", "prepTime": "3 min to mix the filling, 3 min per quesadilla", "description": "The fastest hot lunch in the house, and the second thing to do with the Costco canned chicken: season the drained chicken with taco spice and a spoon of salsa so it's juicy, then griddle it in a tortilla with cheese. The girls eat this as-is; adults add pickled jalapeños or hot sauce.", "tags": ["easy-lunch", "high-protein", "kid-favorite", "pantry", "quick"], "leftoverNote": "🔄 Filling keeps 4 days in the fridge; quesadillas are best made fresh (3 min). Cooked ones reheat in the air fryer at 350°F for 3 min.", "ingredients": ["--- 🐔 FILLING (makes 4 quesadillas) ---", "1 can (12.5 oz) chunk chicken breast in water (Kirkland Signature), drained and pressed dry", "2 tsp mild taco seasoning (Siete) or 1 tsp chili powder + ½ tsp cumin + ¼ tsp garlic powder + pinch of salt", "3 tbsp salsa (Herdez or Pace mild) — this is what keeps canned chicken from being dry", "1 cup shredded Mexican blend or sharp cheddar", "2 green onions, sliced (optional)", "--- 🫓 TO BUILD ---", "4 large flour tortillas (Mission Protein or regular burrito size)", "Butter or avocado oil spray for the pan", "--- 🥑 TO SERVE ---", "Salsa, Fage 5% or sour cream, sliced avocado", "Optional: pickled jalapeños or hot sauce — adults, at the table"], "instructions": ["Press the drained chicken dry with paper towels and break it up with a fork. Mix with the taco seasoning and salsa until every shred is coated and glossy. Taste — add a pinch of salt if it's flat.", "Heat the skillet over medium and lightly butter or spray it. Lay in a tortilla, scatter ¼ cup cheese over the whole thing, spoon a quarter of the chicken over one half, add green onions, and fold the empty half over.", "Cook 2 min per side, pressing gently with the spatula, until golden and the cheese is melted. Repeat for the rest (two fit in a 12-inch pan).", "Cut into wedges. Girls get salsa and Fage; adults add jalapeños or hot sauce."], "stepsN": 4, "makeAhead": [{"task": "Mix the seasoned chicken filling", "when": "up to 4 days ahead", "store": "airtight container, fridge", "bowl": "🐔 Filling"}], "aheadCovers": [{"task": 0, "steps": [0]}], "aheadPartial": [], "tips": "CHEESE ON BOTH SIDES OF THE CHICKEN is what glues it shut — put a little under and a little over the filling. | MEDIUM, NOT HIGH: high heat browns the tortilla before the cheese melts. | THE SALSA IS NOT OPTIONAL: it's the moisture; without it canned chicken turns mealy once heated. | SWAP: a spoon of the Chipotle Enchilada sauce or leftover salsa verde works the same way. | DOUBLE IT and you've covered the girls' dinner on a late-shift night.", "kidNote": "One of the easiest kid lunches there is — cut into triangles and let them dip. Nothing spicy goes in the pan.", "active": true}
 ];
 const DESSERT_LIBRARY = [
   {
@@ -9478,26 +9478,13 @@ const DEFAULT_SUPABASE_KEY = "sb_publishable_8-RMqS1HjyMuUCAA5fYZyA_VVziLwfM";
 function localISODate(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function sbUrl(){ return state.supabaseUrl || DEFAULT_SUPABASE_URL; }
 function sbKey(){ return state.supabaseKey || DEFAULT_SUPABASE_KEY; }
-// Family passcode: kept on this device only (never synced) and sent with every database call.
-// The database only hands out or accepts the family plan when the passcode matches.
-function familyKey(){ try { return localStorage.getItem("lemmonFamilyKey") || ""; } catch(e) { return ""; } }
-async function askFamilyKey(){
-  const v = prompt("Enter the family passcode. You only need to do this once on each device.", "");
-  if (v === null || !v.trim()) return;
-  try { localStorage.setItem("lemmonFamilyKey", v.trim()); } catch(e) {}
-  const ok = await initSupabase();
-  if (!ok) { setSyncStatus("offline"); return; }
-  await loadFromSupabase();
-  if (cloudReady) { migrateRecipes(); rolloverWeeks(); try { renderTab(currentTab); } catch(e) {} }
-  else if (familyKey()) alert("That passcode didn't work. Tap the lock at the top to try again.");
-}
 async function initSupabase() {
   if (!sbUrl() || !sbKey()) return false;
   try {
     var mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     var createClient = mod.createClient;
     if (!createClient) throw new Error("createClient not found");
-    supabase = createClient(sbUrl(), sbKey(), { global: { headers: { "x-family-key": familyKey() } } });
+    supabase = createClient(sbUrl(), sbKey());
     return true;
   } catch(e) {
     console.error("Supabase init failed:", e);
@@ -9555,7 +9542,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026111701;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026120235;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -9638,10 +9625,8 @@ async function loadFromSupabase() {
     setSyncStatus("loading");
     const { plan, missing } = await fetchCloudPlan();
     if (staleCheck(plan)) return;
-    // The family row always exists, so no row means this device's passcode is missing or wrong.
-    // Stay local-only and leave the sync base alone so nothing gets overwritten.
-    if (missing || !plan) { cloudReady = false; setSyncStatus("locked"); return; }
     cloudReady = true;
+    if (missing || !plan) { syncBase = {}; await saveToSupabase(); return; }
     const local = sharedSnapshot();
     // Offline edits made on this device since its last sync survive; everything else comes from the cloud.
     const merged = syncBase ? merge3(syncBase, local, plan) : plan;
@@ -9703,7 +9688,6 @@ function setSyncStatus(status) {
   if (status === "saving") { el.className = "sync-status saving"; el.textContent = "Saving…"; }
   else if (status === "saved") { el.className = "sync-status saved"; const t = new Date(); el.textContent = "✓ Synced with MK · " + t.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }
   else if (status === "loading") { el.className = "sync-status saving"; el.textContent = "Connecting to shared plan…"; }
-  else if (status === "locked") { el.className = "sync-status offline locked"; el.textContent = "🔒 Tap to enter the family passcode"; }
   else { el.className = "sync-status offline"; el.textContent = supabase ? "⚠️ Offline · saved on this device" : "Connecting…"; }
 }
 
@@ -13090,7 +13074,6 @@ function renderSettings() {
   const connected = !!supabase;
   document.getElementById("page-settings").innerHTML = `
     <div style="font-size:19px;font-weight:700;margin:8px 0 18px">⚙️ Settings</div>
-    <button onclick="askFamilyKey()" style="width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:10px">🔒 Family passcode <span style="color:var(--dim);font-size:12px">— ${familyKey() ? "set on this device · tap to change" : "not set on this device"}</span></button>
     <button onclick="showTab('pantry')" style="width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:16px">🧄 Pantry <span style="color:var(--dim);font-size:12px">— optional; the Shop review screen handles this now</span></button>
 
     <div class="setup-banner">
@@ -15408,13 +15391,11 @@ function handleAtlantaSearch(query) {
 // ── Claude relay: the API key lives server-side in a Supabase Edge Function; browsers never hold it ──
 const CLAUDE_RELAY_URL = "https://opnpfaepzhtoozjdzgjv.supabase.co/functions/v1/claude-chat";
 async function callClaude(payload) {
-  if (!familyKey()) throw new Error("Enter the family passcode first (tap the lock at the top of the app).");
   const response = await fetch(CLAUDE_RELAY_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-app": "lemmon-meal-planner", "x-family-key": familyKey() },
+    headers: { "Content-Type": "application/json", "x-app": "lemmon-meal-planner" },
     body: JSON.stringify(payload)
   });
-  if (response.status === 401) throw new Error("The family passcode on this device didn't work. Re-enter it in Settings.");
   if (!response.ok) {
     const err = await response.json().catch(() => ({}));
     throw new Error((err.error && (err.error.message || err.error)) || ("API error " + response.status));
@@ -17520,7 +17501,7 @@ function showImportStatus(msg) {
 
 // Bump RECIPE_REV whenever built-in recipes are edited in code. On next load, saved copies of
 // built-in recipes take the new content once (ratings, notes, plans are stored separately and untouched).
-const RECIPE_REV = "2026-11-15a";
+const RECIPE_REV = "2026-12-02a";
 function refreshBuiltInRecipes() {
   try {
     if (state.recipeRev === RECIPE_REV) return false;
@@ -17600,9 +17581,7 @@ async function init() {
     var el2 = document.getElementById("page-plan");
     if (el2) el2.innerHTML = '<div style="padding:20px;color:#ef4444;font-size:14px;background:rgba(239,68,68,0.1);margin:16px;border-radius:12px;border:1px solid rgba(239,68,68,0.3);font-family:monospace"><strong>renderPlan error:</strong><br><br>' + (e.message||e) + '<br><br>' + (e.stack||'').substring(0,400) + '</div>';
   }
-  if (sbUrl() && sbKey() && !familyKey()) {
-    setSyncStatus("locked");
-  } else if (sbUrl() && sbKey()) {
+  if (sbUrl() && sbKey()) {
     try {
       var ok = await initSupabase();
       if (ok) {
