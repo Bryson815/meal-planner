@@ -9560,7 +9560,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026120938;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026120939;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -10275,25 +10275,30 @@ function renderPlanProposal(){
   const rows = proposalRows(p); if (!rows.length) return "";
   const open = rows.filter(x => !planGet(plan, x.day, x.slot));
   const busy = p.busy || {};
+  const expanded = !!window._propOpen;
   const rowHtml = x => { const taken = planGet(plan, x.day, x.slot); const off = taken || skip[x.k]; const sd = x.e.side && SIDES_BY_ID[x.e.side];
+    if (!expanded) return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;${off ? "opacity:0.5" : ""}">
+      <input type="checkbox" ${off ? "" : "checked"} ${taken ? "disabled" : ""} onchange="window._propSkip['${x.k}']=!this.checked;renderPlan()" style="width:18px;height:18px;accent-color:#818cf8;flex-shrink:0">
+      <span style="font-size:11px;font-weight:800;color:#a5b4fc;width:30px;flex-shrink:0">${x.day.slice(0, 3).toUpperCase()}</span>
+      <span style="flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer" onclick="viewRecipeById('${x.r.id}')">${x.r.emoji || "🍽️"} ${esc(x.r.name)}</span>
+      ${busy[x.day] ? `<span title="${esc(busy[x.day])}" style="font-size:12px;flex-shrink:0">📅</span>` : ""}</div>`;
     return `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);${off ? "opacity:0.5" : ""}">
       <input type="checkbox" ${off ? "" : "checked"} ${taken ? "disabled" : ""} onchange="window._propSkip['${x.k}']=!this.checked;renderPlan()" style="width:20px;height:20px;margin-top:2px;accent-color:#818cf8;flex-shrink:0">
       <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800;color:#a5b4fc">${x.day.slice(0, 3).toUpperCase()}${busy[x.day] ? ` <span style="font-weight:600;color:#fbbf24">· 📅 ${esc(busy[x.day])}</span>` : ""}</div>
         <div style="font-size:14px;font-weight:700;cursor:pointer" onclick="viewRecipeById('${x.r.id}')">${x.r.emoji || "🍽️"} ${esc(x.r.name)}${sd ? `<span style="font-weight:400;color:var(--dim)"> · 🥦 ${esc(sd.name)}</span>` : ""}</div>
         ${taken ? `<div style="font-size:12px;color:var(--dim)">Already planned — this one stays as is</div>` : x.e.reason ? `<div style="font-size:12px;color:var(--dim);line-height:1.35">${esc(x.e.reason)}</div>` : ""}</div></div>`; };
   const n = open.filter(x => !skip[x.k]).length;
-  return `<div style="background:linear-gradient(135deg,rgba(129,140,248,0.14),rgba(129,140,248,0.04));border:1.5px solid rgba(129,140,248,0.45);border-radius:16px;padding:14px 16px;margin-bottom:14px">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-      <div><div style="font-size:12px;font-weight:800;letter-spacing:0.8px;color:#a5b4fc">🤖 CLAUDE'S DRAFT · ${tgt === "next" ? "NEXT WEEK" : "THIS WEEK"}</div>
-      ${p.summary ? `<div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45">${esc(p.summary)}</div>` : ""}</div>
-      <button onclick="dismissPlanProposal()" title="Dismiss" style="background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer">✕</button>
+  const btn = `<button onclick="applyPlanProposal()" ${n ? "" : "disabled"} style="flex:1;padding:${expanded ? 12 : 9}px;border-radius:12px;border:none;background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff;font-weight:800;font-size:${expanded ? 15 : 13}px;cursor:pointer;${n ? "" : "opacity:0.5"}">✓ Add ${n} to ${tgt === "next" ? "next week" : "this week"}</button>`;
+  const toggle = `<button onclick="window._propOpen=!window._propOpen;renderPlan()" style="padding:${expanded ? 12 : 9}px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">${expanded ? "Less ▴" : "Why ▾"}</button>`;
+  return `<div style="background:linear-gradient(135deg,rgba(129,140,248,0.14),rgba(129,140,248,0.04));border:1.5px solid rgba(129,140,248,0.45);border-radius:16px;padding:${expanded ? "14px 16px" : "10px 14px"};margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+      <div style="font-size:12px;font-weight:800;letter-spacing:0.8px;color:#a5b4fc">🤖 CLAUDE'S DRAFT · ${tgt === "next" ? "NEXT WEEK" : "THIS WEEK"} <span style="font-weight:600;color:var(--dim);letter-spacing:0">· ${rows.length} night${rows.length === 1 ? "" : "s"}</span></div>
+      <button onclick="dismissPlanProposal()" title="Not this week" style="background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;padding:0 2px">✕</button>
     </div>
-    <div style="margin-top:8px">${rows.map(rowHtml).join("")}</div>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <button onclick="applyPlanProposal()" ${n ? "" : "disabled"} style="flex:2;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff;font-weight:800;font-size:15px;cursor:pointer;${n ? "" : "opacity:0.5"}">✓ Add ${n} to ${tgt === "next" ? "next week" : "this week"}</button>
-      <button onclick="dismissPlanProposal()" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:var(--text);font-size:14px;font-weight:700;cursor:pointer">Not this week</button>
-    </div>
-    <div style="font-size:11px;color:var(--dim);margin-top:6px">Only fills empty nights — nothing you've already planned changes. Swap any of them after.</div>
+    ${expanded && p.summary ? `<div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45">${esc(p.summary)}</div>` : ""}
+    <div style="margin-top:${expanded ? 8 : 4}px">${rows.map(rowHtml).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:8px">${btn}${toggle}</div>
+    ${expanded ? `<div style="font-size:11px;color:var(--dim);margin-top:6px">Only fills empty nights — nothing you've already planned changes. Untick any you don't want; swap the rest after.</div>` : ""}
   </div>`;
 }
 function applyPlanProposal(){
