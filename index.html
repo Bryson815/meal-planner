@@ -2391,7 +2391,8 @@ const DESSERT_LIBRARY = [
       "Extra: spread into a small container and freeze 1-2 hours for scoopable ice cream. Let it sit out 5 min before scooping."
     ],
     tips:"RIPE BANANAS: Brown-spotted bananas are far sweeter — this is what to do with the ones nobody will eat. | FREEZE FLAT: Coins frozen in a pile become a brick. Single layer on parchment, then bag. | DON'T OVER-MILK: 2-3 tbsp max. The processor needs 60-90 seconds of patience, not more liquid. | KID JOB: One adult hand on the lid, kid pushes the button. They are proud of it and eat every bite. | STRAIGHT FROM THE PROCESSOR: Soft-serve texture lasts about 5 minutes. Serve right away."
-  }
+  },
+  {"id": "d-strawberrycups", "name": "Frozen Strawberry Yogurt Cups (chocolate top)", "calories": 110, "protein": 6, "emoji": "🍓", "kidFriendly": true, "equipment": ["Silicone muffin pan or silicone liners (metal tins don't release)", "Immersion blender or small food processor", "Sheet pan (so the cups freeze level)", "Microwave-safe bowl"], "serves": "12 cups", "prepNote": "10 min to mix. Freeze 1 hour, add the chocolate, freeze 2 more. Lives in the freezer for 2 weeks.", "description": "The viral strawberry yogurt cups, fixed so they're creamy instead of grainy: the berries get blended into the yogurt (chunks freeze into icy bits), there's enough honey to keep it soft, and a spoon of cream cheese makes it taste like fro-yo. Thin chocolate shell on top. The girls' favorite freezer dessert.", "kidNote": "The girls can blend, pour and spoon on the chocolate. Pull the cups 5–10 min before serving so they're scoopable, not a brick.", "ingredients": ["2 cups Fage 5% Greek yogurt (5% matters — 0% and 2% freeze icy)", "1½ cups strawberries, hulled (fresh or frozen-and-thawed)", "¼ cup honey (don't skimp — sugar is what keeps it from freezing rock-hard)", "2 tbsp cream cheese, softened (or 2 tbsp heavy cream)", "1 tsp vanilla extract", "Pinch of Diamond Crystal kosher salt", "Optional: 1 scoop vanilla protein powder (smoother and pinker, +6 g protein per cup)", "--- 🍫 CHOCOLATE SHELL ---", "½ cup semi-sweet chocolate chips", "1 tsp avocado oil, coconut oil, or butter (thins it into a shell that snaps instead of a slab)"], "instructions": ["Blend the yogurt, 1 cup of the strawberries, honey, cream cheese, vanilla and salt (and protein powder, if using) until completely smooth and pink. Dice the remaining ½ cup of berries small and stir them in — a few flecks for looks, not big chunks.", "Set the silicone pan on a sheet pan and divide the mix between 12 cups (about ¼ cup each). Freeze 1 hour, until the tops are firm.", "Stir the oil into the chocolate chips, then microwave in 20-second bursts, stirring each time, until just melted. Spoon a thin layer over each cup.", "Freeze 2 more hours until solid. Pop them out of the silicone, bag them, and keep frozen. Let sit 5–10 minutes before eating."], "tips": "GRAINY = ICE CRYSTALS: whole berry pieces are 90% water and freeze into icy nuggets; blending fixes it. | FAT + SUGAR = CREAMY: 5% yogurt, the full ¼ cup honey, and the cream cheese are not optional if you want fro-yo texture. | FREEZE FAST: coldest part of the freezer, on a sheet pan — slow freezing grows bigger crystals. | THIN SHELL: the oil in the chocolate is what keeps it from being a tooth-breaker when frozen. | NO SILICONE? Paper cupcake liners in a metal tin peel off fine; bare metal needs a 15-second warm-water dip. | SWAP: mango, blueberries or banana work the same way; a frozen banana blended in makes it smoothest of all."}
 ];
 const DEFAULT_DESSERT = [DESSERT_LIBRARY[0]];
 
@@ -9560,7 +9561,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026120939;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121340;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -17530,7 +17531,7 @@ function showImportStatus(msg) {
 
 // Bump RECIPE_REV whenever built-in recipes are edited in code. On next load, saved copies of
 // built-in recipes take the new content once (ratings, notes, plans are stored separately and untouched).
-const RECIPE_REV = "2026-12-09a";
+const RECIPE_REV = "2026-12-13a";
 function refreshBuiltInRecipes() {
   try {
     if (state.recipeRev === RECIPE_REV) return false;
