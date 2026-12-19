@@ -9565,7 +9565,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026121954;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121955;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -12271,6 +12271,7 @@ function renderVault() {
     if (state.vaultUseUp && !useUpUnplanned().some(it => useUpRecipeMatch(it, r).score > 0)) return false;
     return true;
   });
+  window._searchHits = searchQuery.trim() ? filtered.map(r => r.id) : [];
 
   // Sort options
   const sortBy = state.vaultSort || "name";
@@ -14468,7 +14469,8 @@ let searchQuery = "";
 
 function renderSearchBar() {
   return `<div style="position:relative;margin-bottom:14px">
-    <input type="text" id="recipe-search" placeholder="🔍 Search recipes..." value="${esc(searchQuery)}"
+    <input type="text" id="recipe-search" placeholder="🔍 Search recipes..." value="${esc(searchQuery)}" enterkeyhint="go"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();searchEnter(this.value);}"
       oninput="searchQuery=this.value;(function(){clearTimeout(window._searchTimer);window._searchTimer=setTimeout(function(){var el=document.getElementById('recipe-search');var pos=el?el.selectionStart:-1;renderTab(currentTab);if(el&&pos>=0){var nel=document.getElementById('recipe-search');if(nel){nel.focus();try{nel.setSelectionRange(pos,pos);}catch(e){}}}},150);})();"
       style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:var(--text);font-size:15px;box-sizing:border-box">
     ${searchQuery ? `<button onclick="searchQuery='';document.getElementById('recipe-search').value='';renderTab(currentTab)"
@@ -14476,6 +14478,13 @@ function renderSearchBar() {
   </div>`;
 }
 
+// Enter in the search box: if exactly one recipe matches, open it
+function searchEnter(v){
+  searchQuery = v; clearTimeout(window._searchTimer);
+  try { renderTab(currentTab); } catch (e) {}
+  const ids = window._searchHits || [];
+  if (ids.length === 1) { const el = document.getElementById("recipe-search"); if (el) el.blur(); viewRecipeById(ids[0]); }
+}
 function filterBySearch(recipes) {
   if (!searchQuery.trim()) return recipes;
   const q = searchQuery.toLowerCase();
