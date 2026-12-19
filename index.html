@@ -591,7 +591,8 @@ input::placeholder,textarea::placeholder{color:var(--dim);}
 /* ── Cook mode layout: step left, ingredients right on wide screens ── */
 .cook-layout{position:fixed;inset:0;top:56px;display:flex;flex-direction:row;background:#07090f;}
 .cook-main{flex:1;min-width:0;display:flex;flex-direction:column;}
-@media (min-width:1200px){.chat-bubble{font-size:18px !important;line-height:1.55}}
+@media (min-width:1200px){.chat-bubble{font-size:20px !important;line-height:1.55}#chat-input{font-size:19px !important}}
+@media (min-width:1800px){.chat-bubble{font-size:22px !important}#chat-input{font-size:20px !important}}
 @media (max-width:1023px){.cook-step-area{padding:18px 16px 20px !important}.cook-step-inner{margin:0 !important}}
 .cook-side{display:none;flex-direction:column;width:40%;max-width:560px;min-width:360px;background:#0b1020;border-left:1px solid rgba(255,255,255,0.08);}
 .cook-side-head{flex-shrink:0;padding:14px 20px 10px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -9564,7 +9565,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026121953;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121954;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
