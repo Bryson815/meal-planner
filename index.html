@@ -9562,7 +9562,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026121946;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121947;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -16128,7 +16128,9 @@ function renderCookIngrPanel(recipe, stepText, scale) {
     // main noun = last keyword; highlight when it appears, or when 2+ of the ingredient's words appear
     const mainNoun = kws[kws.length-1];
     const hits = kws.filter(w => stepLower.includes(w)).length;
-    const hot = kws.length && ((mainNoun && stepLower.includes(mainNoun)) || hits >= 2) ? "hot" : "";
+    // "garlic" in the step shouldn't light up fresh garlic when the step only says "garlic powder" (and vice versa)
+    const nounHit = mainNoun && (kws.includes("powder") ? stepLower.includes(mainNoun + " powder") : new RegExp(mainNoun.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?! powder)").test(stepLower));
+    const hot = kws.length && (nounHit || hits >= 2) ? "hot" : "";
     const txt = scale === 1 ? ing : scaleAmountsInText(ing, scale);
     return `<div class="ci-item ${cls} ${checked} ${hot}" onclick="toggleCookIngr(${i},this)"><div class="ci-check">${checked ? "✓" : ""}</div><div class="ci-text ${hot}">${esc(txt)}</div></div>`;
   }).join("");
@@ -16406,8 +16408,10 @@ function renderCookScreen() {
     if(state.readAloud&&!isDone&&cookState._lastSpokenStep!==step){ cookState._lastSpokenStep=step; clearTimeout(_readTimer); _readTimer=setTimeout(speakCurrentStep,350); }
     updateVoiceButtons();
     cookEl.scrollTop=0;
-    const hot=cookEl.querySelector(".cook-side-body .ci-item.hot");
-    if(hot){try{hot.scrollIntoView({block:"center"});}catch(e){}}
+    // Scroll to the section with the most highlighted ingredients (the one this step is really about), not just the first hit
+    const hots=[...cookEl.querySelectorAll(".cook-side-body .ci-item.hot")];
+    if(hots.length){ const bySec=new Map(); hots.forEach(h=>{ let sec=h.previousElementSibling; while(sec&&!sec.classList.contains("ci-section")) sec=sec.previousElementSibling; const k=sec||h; if(!bySec.has(k)) bySec.set(k,{sec,first:h,n:0}); bySec.get(k).n++; });
+      const best=[...bySec.values()].sort((a,b)=>b.n-a.n)[0]; const target=best.n>1&&best.sec?best.sec:best.first; try{target.scrollIntoView({block:best.n>1?"start":"center"});}catch(e){} }
   }
 }
 
