@@ -9562,7 +9562,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026121949;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121950;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -16131,7 +16131,7 @@ function renderCookIngrPanel(recipe, stepText, scale) {
     const mainNoun = kws[kws.length-1];
     const hits = kws.filter(w => stepLower.includes(w)).length;
     // "garlic" in the step shouldn't light up fresh garlic when the step only says "garlic powder" (and vice versa)
-    const nounHit = mainNoun && (kws.includes("powder") ? stepLower.includes(mainNoun + " powder") : new RegExp(mainNoun.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?! powder)").test(stepLower));
+    const nounHit = mainNoun && (kws.includes("powder") ? stepLower.includes(mainNoun + " powder") : new RegExp("\\b" + mainNoun.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:s|es)?\\b(?! powder)").test(stepLower));
     const hot = kws.length && (nounHit || hits >= 2) ? "hot" : "";
     const score = hot ? hits * 2 + (nounHit ? 1 : 0) : 0;
     const txt = scale === 1 ? ing : scaleAmountsInText(ing, scale);
