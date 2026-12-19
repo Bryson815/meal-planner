@@ -9488,6 +9488,7 @@ function sbKey(){ return state.supabaseKey || DEFAULT_SUPABASE_KEY; }
 // Family passcode: kept on this device only (never synced) and sent with every database call.
 // The database only hands out or accepts the family plan when the passcode matches.
 function familyKey(){ try { return localStorage.getItem("lemmonFamilyKey") || ""; } catch(e) { return ""; } }
+function showFamilyKey(btn){ const k = familyKey(); if (!k) return; if (btn && btn.dataset.shown) { btn.textContent = "👁 Show"; delete btn.dataset.shown; return; } if (btn) { btn.textContent = k; btn.dataset.shown = "1"; btn.style.fontFamily = "monospace"; } try { navigator.clipboard.writeText(k); } catch(e) {} }
 async function askFamilyKey(){
   const v = prompt("Enter the family passcode. You only need to do this once on each device.", "");
   if (v === null || !v.trim()) return;
@@ -9562,7 +9563,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026121950;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026121951;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -13102,7 +13103,7 @@ function renderSettings() {
   const connected = !!supabase;
   document.getElementById("page-settings").innerHTML = `
     <div style="font-size:19px;font-weight:700;margin:8px 0 18px">⚙️ Settings</div>
-    <button onclick="askFamilyKey()" style="width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:10px">🔒 Family passcode <span style="color:var(--dim);font-size:12px">— ${familyKey() ? "set on this device · tap to change" : "not set on this device"}</span></button>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><button onclick="askFamilyKey()" style="flex:1;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:14px;cursor:pointer">🔒 Family passcode <span style="color:var(--dim);font-size:12px">— ${familyKey() ? "set on this device · tap to change" : "not set on this device"}</span></button>${familyKey() ? `<button onclick="showFamilyKey(this)" style="padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">👁 Show</button>` : ""}</div>
     <button onclick="showTab('pantry')" style="width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:16px">🧄 Pantry <span style="color:var(--dim);font-size:12px">— optional; the Shop review screen handles this now</span></button>
 
     <div class="setup-banner">
