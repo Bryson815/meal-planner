@@ -1429,7 +1429,7 @@ const DEFAULT_BREAKFASTS = [
       "⚡ NO-COOK HIGH PROTEIN: 3 tbsp Fage 5% whipped with pinch of salt + zest of ½ lemon — spreads like cream cheese, 14g protein | 3 tbsp Good Culture cottage cheese blended smooth — 14g protein vs 2g in cream cheese | 2 oz smoked salmon + 2 tbsp whipped yogurt + 1 tsp capers + everything bagel seasoning | 1 tbsp almond butter + 1 tsp honey + ½ banana sliced (great for the girls)",
       "🧈 ELEVATED SPREADS: ½ avocado mashed + squeeze of lemon + flaky salt + pinch of red pepper flakes | 2 tbsp ricotta + 1 tsp honey + 1 tbsp chopped walnuts | 2 tbsp hummus + 4 cucumber slices + red pepper flakes | Nothing Hidden Ranch (Sauces tab) drizzle + 2 oz turkey + tomato slice | 1 tbsp Primal Kitchen Chipotle Mayo + 2 oz turkey + handful spinach"
     ],
-    tips:"SKILLET, THEN OVEN: This is how real English muffins are made (and how America's Test Kitchen does it) — the covered skillet gives the flat, browned, cornmeal crust; the oven finishes the center. Oven-only gives a pale, bagel-ish puck that can stay gummy inside. | HALF FIT FLOUR: All Fit Flour is mostly gluten and bakes up rubbery; half self-rising flour keeps them tender — the same blend that worked for the pizza crust. | 200°F IN THE CENTER: the only reliable done test for yogurt dough. | ENGLISH MUFFIN IS THE BEST SHAPE: Flat disc, ¾ inch thick, 3-4 inches wide. Cooks evenly without a hole, fork-splits naturally for better texture, perfect diameter for a breakfast sandwich patty. This is the move. | FORK SPLIT: Always fork-split not knife-cut — creates nooks and crannies that hold butter, toppings, and egg yolk. | GREEK YOGURT: Fage 5% (or 4%) whole milk is best — full fat gives better texture and structure; 0% makes a weaker dough. | WET HANDS: Dough is sticky — wet hands make shaping effortless. | SCALE UP: Make 6 on Sunday if you want breakfast sandwiches through Thursday — that's about what gets eaten inside the 4-day fridge window. Store in a zip-lock in the fridge; toast from cold in about 3 min. | THICKNESS MATTERS: ¾ inch is the sweet spot for English muffins — thinner and it dries out, thicker and the center stays gummy.",
+    tips:"SKILLET, THEN OVEN: This is how real English muffins are made (and how America's Test Kitchen does it) — the covered skillet gives the flat, browned, cornmeal crust; the oven finishes the center. Oven-only gives a pale, bagel-ish puck that can stay gummy inside. | HALF FIT FLOUR: All Fit Flour is mostly gluten and bakes up rubbery; half self-rising flour keeps them tender. | 200°F IN THE CENTER: the only reliable done test for yogurt dough. | ENGLISH MUFFIN IS THE BEST SHAPE: Flat disc, ¾ inch thick, 3-4 inches wide. Cooks evenly without a hole, fork-splits naturally for better texture, perfect diameter for a breakfast sandwich patty. This is the move. | FORK SPLIT: Always fork-split not knife-cut — creates nooks and crannies that hold butter, toppings, and egg yolk. | GREEK YOGURT: Fage 5% (or 4%) whole milk is best — full fat gives better texture and structure; 0% makes a weaker dough. | WET HANDS: Dough is sticky — wet hands make shaping effortless. | SCALE UP: Make 6 on Sunday if you want breakfast sandwiches through Thursday — that's about what gets eaten inside the 4-day fridge window. Store in a zip-lock in the fridge; toast from cold in about 3 min. | THICKNESS MATTERS: ¾ inch is the sweet spot for English muffins — thinner and it dries out, thicker and the center stays gummy.",
     bagel_toppings:[
       {
         category:"🍳 Breakfast Sandwich (5-10 min)",
@@ -9566,7 +9566,7 @@ let cloudReady = false;      // true only after a successful cloud read
 let syncBase = null;         // {key: JSON string} as of the last successful sync
 let syncing = false, resyncQueued = false;
 const _j = v => JSON.stringify(v === undefined ? null : v);
-const APP_BUILD = 2026122361;   // bump on every deploy; an older open tab reloads itself instead of writing
+const APP_BUILD = 2026122362;   // bump on every deploy; an older open tab reloads itself instead of writing
 function staleCheck(plan){
   if (plan && typeof plan.appBuild === "number" && plan.appBuild > APP_BUILD) {
     let n = 0; try { n = +sessionStorage.getItem("staleReload") || 0; } catch (e) {}
@@ -17554,7 +17554,7 @@ function showImportStatus(msg) {
 
 // Bump RECIPE_REV whenever built-in recipes are edited in code. On next load, saved copies of
 // built-in recipes take the new content once (ratings, notes, plans are stored separately and untouched).
-const RECIPE_REV = "2026-12-23a";
+const RECIPE_REV = "2026-12-23b";
 function refreshBuiltInRecipes() {
   try {
     if (state.recipeRev === RECIPE_REV) return false;
